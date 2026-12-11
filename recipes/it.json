@@ -1,0 +1,413 @@
+{
+  "version": "0.177.1",
+  "recipes": [
+    {
+      "id": "tab",
+      "area": "Shell",
+      "title": "Completare Codex con Tab",
+      "keywords": "bash completion completions zsh fish elvish powershell suggerimenti",
+      "usage": "Carica i suggerimenti generati dalla CLI attiva. Utile quando la copia personale è più recente di quella di sistema.",
+      "example": "command -v codex\nsource <(codex completion bash)\ncomplete -p codex",
+      "note": "Scrivi codex qu e premi Tab. Dovresti ottenere queue. Vale per questa Bash. Per altre shell consulta codex completion --help. Vedi anche tab-script.",
+      "context": "Bash"
+    },
+    {
+      "id": "tab-script",
+      "area": "Shell",
+      "title": "Aggiungere Tab a un comando tuo",
+      "keywords": "bash completamento script compgen complete esempio",
+      "usage": "Prova un comando dimostrativo in una Bash nuova. Cambia il nome e i tre verbi per adattarlo al tuo script.",
+      "example": "prova_log() { printf 'Scelta: %s\\n' \"$1\"; }\ncomplete -W 'oggi ieri errori' prova_log\nprova_log oggi",
+      "note": "Prova prova_log er seguito da Tab. Per suggerimenti diversi in base alla posizione usa complete -F con una funzione che legge COMP_WORDS e COMP_CWORD. Codex completion genera il completamento di Codex.",
+      "context": "Bash"
+    },
+    {
+      "id": "pipe",
+      "area": "Shell",
+      "title": "Far leggere a Codex il risultato di una pipeline",
+      "keywords": "stdin git diff pipe filtro script changelog",
+      "usage": "Dal repository, prepara una bozza di changelog dalle sole modifiche già in stage. Controlla prima cosa stai inviando al modello.",
+      "example": "git diff --cached --stat\ngit diff --cached | codex exec -s read-only \\\n  'Scrivi tre punti per chi usa il programma.'",
+      "note": "Con un prompt esplicito, lo standard input viene aggiunto al prompt. Con codex exec - lo standard input è il prompt stesso. Se lo stage è vuoto, fermati prima della seconda riga.",
+      "context": "Bash"
+    },
+    {
+      "id": "answer",
+      "area": "Shell",
+      "title": "Salvare solo la risposta finale",
+      "keywords": "output file markdown exec -o script report",
+      "usage": "In un repository, genera una nota in un file nuovo. Il nome casuale evita di sovrascrivere il report di ieri.",
+      "example": "nota=$(mktemp) && codex exec -s read-only -o \"$nota\" \\\n  'Quale test copre la CLI? Cita file e comando.' \\\n  && cat \"$nota\"",
+      "note": "Il flag -o salva il messaggio finale. In uno script controlla il codice di uscita prima di consumare il file. Per ricevere gli eventi intermedi cerca eventi.",
+      "context": "Bash",
+      "alias": "risposta"
+    },
+    {
+      "id": "events",
+      "area": "Shell",
+      "title": "Vedere cosa succede durante un job",
+      "keywords": "json jsonl jq log eventi automazione stream",
+      "usage": "Per osservare un job da Bash, estrai il tipo di ogni evento. Serve jq.",
+      "example": "(\n  set -o pipefail\n  codex exec --json -s read-only 'Descrivi i test.' |\n    jq -r '.type'\n)",
+      "note": "Ogni riga è un evento JSON. Il filtro stampa solo i tipi e pipefail conserva gli errori della pipeline. Per ottenere un solo oggetto finale cerca schema.",
+      "context": "Bash",
+      "alias": "eventi"
+    },
+    {
+      "id": "schema",
+      "area": "Shell",
+      "title": "Ricevere un JSON da usare in uno script",
+      "keywords": "json schema strutturato report jq automazione",
+      "usage": "Dalla radice di un progetto Git, chiedi il comando di test come dato strutturato. Il file finale è separato dal flusso degli eventi.",
+      "example": "d=$(mktemp -d) && (\n  set -e\n  cat > \"$d/schema.json\" <<'JSON'\n{\n  \"type\":\"object\",\n  \"properties\":{\"test\":{\"type\":\"string\"}},\n  \"required\":[\"test\"],\n  \"additionalProperties\":false\n}\nJSON\n  codex exec -s read-only --output-schema \"$d/schema.json\" \\\n    -o \"$d/out.json\" 'Indica il comando di test o ignoto.'\n  jq -er '.test' \"$d/out.json\"\n)",
+      "note": "Lo schema vincola la forma. Verifica a mano il comando suggerito. Non passare il risultato a eval.",
+      "context": "Bash"
+    },
+    {
+      "id": "resume",
+      "area": "Sessioni",
+      "title": "Ritrovare un incarico anche da un’altra cartella",
+      "keywords": "riprendere storico resume ultima non interattiva exec",
+      "usage": "Hai aperto SSH in home e non vedi il lavoro di ieri. Allarga la ricerca alle altre directory e includi anche i job avviati da script.",
+      "example": "codex resume --all --include-non-interactive",
+      "note": "Se conosci il nome usa codex resume \"Nome esatto\". Con più sessioni aperte il selettore evita di affidarsi a --last.",
+      "context": "Bash",
+      "alias": "riprendi"
+    },
+    {
+      "id": "fork",
+      "area": "Sessioni",
+      "title": "Provare una seconda soluzione senza perdere la prima",
+      "keywords": "fork alternativa worktree git branch copia",
+      "usage": "Scegli la conversazione da cui partire e usa anche un worktree Git per tenere separati i file della prova.",
+      "example": "codex fork --worktree",
+      "note": "fork duplica il percorso della conversazione. --worktree crea una directory Git dedicata. Verifica con git status cosa è effettivamente presente nella nuova copia, soprattutto se avevi modifiche locali.",
+      "context": "Bash",
+      "alias": "bivio"
+    },
+    {
+      "id": "queue",
+      "area": "Sessioni",
+      "title": "Lasciare un seguito a un incarico",
+      "keywords": "queue messaggio thread nome uuid coda",
+      "usage": "Indica il nome esatto o l’UUID della sessione. Sostituisci il nome di esempio prima di inviare.",
+      "example": "codex queue --thread 'Guida Bash' \\\n  --message 'Alla fine verifica anche una shell senza .bashrc.'",
+      "note": "Aggiunge un messaggio reale. Con --resume prova anche a riprendere il lavoro. Una coda accettata non dimostra che la ripresa sia riuscita.",
+      "context": "Bash",
+      "alias": "coda"
+    },
+    {
+      "id": "agents",
+      "area": "Sessioni",
+      "title": "Passare fra i lavori aperti",
+      "keywords": "agents comando centro controllo sessioni elenco attività",
+      "usage": "Apri il centro di gestione delle sessioni già incluso in Codex. Utile quando segui insieme una revisione e un altro lavoro.",
+      "example": "codex agents",
+      "note": "Per una domanda al volo nella chat corrente cerca lato. La guida non crea un secondo elenco delle tue conversazioni.",
+      "context": "Bash",
+      "alias": "agenti"
+    },
+    {
+      "id": "side",
+      "area": "Sessioni",
+      "title": "Fare una domanda senza deviare il lavoro",
+      "keywords": "side btw domanda parallela chat",
+      "usage": "Mentre procede lo sviluppo, apri una conversazione laterale per un chiarimento.",
+      "example": "/side Perché qui è preferibile un array Bash a una stringa?",
+      "note": "Disponibile fuori dalla modalità review e dalle altre chat laterali. Per conservare una vera alternativa cerca bivio.",
+      "context": "Dentro Codex",
+      "alias": "lato"
+    },
+    {
+      "id": "context",
+      "area": "Sessioni",
+      "title": "Recuperare spazio in una chat lunga",
+      "keywords": "compact status limiti finestra memoria riassunto",
+      "usage": "Controlla prima lo stato. Se vuoi proseguire sullo stesso obiettivo, chiedi un riepilogo dei vincoli e dei risultati verificati, poi compatta.",
+      "example": "/status\n/compact",
+      "note": "Invia un comando alla volta. Conserva in un file i dettagli che devono restare esatti, come hash e risultati dei test.",
+      "context": "Dentro Codex",
+      "alias": "contesto"
+    },
+    {
+      "id": "archive",
+      "area": "Sessioni",
+      "title": "Togliere un lavoro dalla vista e ritrovarlo",
+      "keywords": "archive unarchive organizzare cronologia",
+      "usage": "Archivia una sessione conclusa. La seconda riga mostra come ripristinarla quando ti serve.",
+      "example": "codex archive 'Guida Bash'\ncodex unarchive 'Guida Bash'",
+      "note": "Scegli una sola riga e sostituisci il nome. Usa un UUID se i titoli si somigliano.",
+      "context": "Bash",
+      "alias": "archivio"
+    },
+    {
+      "id": "review",
+      "area": "Git",
+      "title": "Controllare un cambiamento prima di consegnarlo",
+      "keywords": "review uncommitted commit base branch diff",
+      "usage": "Scegli una sola riga. In ordine, esamina il lavoro locale, le differenze rispetto al ramo principale o il commit più recente.",
+      "example": "codex review --uncommitted\ncodex review --base main\ncodex review --commit HEAD",
+      "note": "La prima variante include anche file non tracciati. Controlla prima git status --short nei repository condivisi. Per vedere direttamente il diff usa /diff nella chat.",
+      "context": "Bash",
+      "alias": "revisione"
+    },
+    {
+      "id": "worktree",
+      "area": "Git",
+      "title": "Provare una modifica in una copia separata",
+      "keywords": "worktree git directory repo scratch prova",
+      "usage": "Avvia una nuova attività dal repository Git e lascia separato il lavoro già in corso.",
+      "example": "codex --worktree \\\n  'Aggiungi --dry-run allo script e prova il caso vuoto.'",
+      "note": "Controlla in quale worktree si trovano le modifiche con git worktree list. Il passaggio sul ramo principale è una decisione separata.",
+      "context": "Bash",
+      "alias": "isolato"
+    },
+    {
+      "id": "plan",
+      "area": "Metodo",
+      "title": "Definire il traguardo prima di scrivere codice",
+      "keywords": "plan goal obiettivo requisiti",
+      "usage": "Con /plan chiarisci cosa conta. Quando i criteri sono verificabili, usa /goal se compare nel menu della tua versione.",
+      "example": "/plan Progettiamo una CLI per ruotare i log. Quali casi limite?\n/goal Implementa la CLI. Termina quando i test su log vuoti, spazi nei nomi e dry-run passano.",
+      "note": "Usa i due passaggi in momenti distinti. Un buon obiettivo specifica anche quando fermarsi.",
+      "context": "Dentro Codex",
+      "alias": "piano"
+    },
+    {
+      "id": "copy",
+      "area": "Metodo",
+      "title": "Copiare solo il codice di una risposta",
+      "keywords": "copy blocco clipboard markdown editor ctrl g",
+      "usage": "Nella chat apri il selettore per scegliere la risposta, un singolo blocco di codice o una citazione.",
+      "example": "/copy",
+      "note": "Su SSH verifica che gli appunti arrivino al tuo terminale. Per modificare un prompt lungo prima di inviarlo prova Ctrl+G con un editor configurato.",
+      "context": "Dentro Codex",
+      "alias": "copia"
+    },
+    {
+      "id": "instructions",
+      "area": "Metodo",
+      "title": "Evitare di rispiegare le convenzioni del progetto",
+      "keywords": "agents.md istruzioni skill init regole procedure",
+      "usage": "Nel nuovo progetto genera una bozza di AGENTS.md. Rileggila e rendi espliciti i comandi di test e le convenzioni locali.",
+      "example": "/init",
+      "note": "Per una procedura riutilizzabile cerca /skills nel menu. Tieni le procedure condivise in .agents/skills e quelle personali in ~/.agents/skills. Rivedi il diff prima del commit.",
+      "context": "Dentro Codex",
+      "alias": "memoria"
+    },
+    {
+      "id": "image",
+      "area": "Metodo",
+      "title": "Chiedere un confronto fra schermata e codice",
+      "keywords": "screenshot immagine png interfaccia ui",
+      "usage": "Dal repository dell’interfaccia, allega uno screenshot locale e chiedi dove intervenire.",
+      "example": "codex -s read-only -i ./mobile.png \\\n  'Quale regola CSS potrebbe tagliare la barra? Cita il file.'",
+      "note": "Usa uno screenshot privo di dati privati. Per un confronto preciso indica anche la larghezza della finestra.",
+      "context": "Bash",
+      "alias": "immagine"
+    },
+    {
+      "id": "profile",
+      "area": "Metodo",
+      "title": "Separare le preferenze per tipo di lavoro",
+      "keywords": "config.toml profile profili configurazione",
+      "usage": "Se hai preparato ~/.codex/revisione.config.toml, puoi sovrapporlo alla configurazione di base per una sola invocazione.",
+      "example": "codex -p revisione --strict-config -s read-only",
+      "note": "La 0.177.1 segnala le chiavi sconosciute in modalità strict. Per un confronto temporaneo da uno script vedi codex exec --help e --ignore-user-config.",
+      "context": "Bash",
+      "alias": "profilo"
+    },
+    {
+      "id": "terminal",
+      "area": "Shell",
+      "title": "Tenere la cronologia visibile in SSH",
+      "keywords": "scroll tmux terminale schermo ssh",
+      "usage": "Usa l’interfaccia nel buffer normale del terminale per ritrovare anche le righe precedenti.",
+      "example": "codex --no-alt-screen",
+      "note": "Utile nei multiplexer e nelle finestre strette. Per la diagnosi compatta cerca doctor.",
+      "context": "Bash",
+      "alias": "terminale"
+    },
+    {
+      "id": "doctor",
+      "area": "Sistema",
+      "title": "Capire perché qualcosa non funziona",
+      "keywords": "diagnosi salute rete doctor websocket errori",
+      "usage": "Scegli il riepilogo, il controllo della connettività o il report JSON. I controlli di rete contattano i servizi configurati.",
+      "example": "codex doctor --summary\ncodex doctor --network-only\ncodex doctor --json",
+      "note": "In una shell stretta aggiungi --ascii --no-color. Prima di condividere il report rivedi anche i percorsi e i nomi dei progetti.",
+      "context": "Bash"
+    },
+    {
+      "id": "versions",
+      "area": "Sistema",
+      "title": "Distinguere la CLI dal server attivo",
+      "keywords": "check app-server daemon version server pid managed ephemeral ssh remote control",
+      "usage": "Un terminale può avviare la CLI personale mentre il server usa ancora la versione precedente.",
+      "example": "type -a codex\ncodex --version\ncodex app-server daemon version",
+      "note": "Confronta cliVersion e appServerVersion. managedCodexVersion nullo può essere normale con un server diretto. La connessione SSH da sola non prova lo stato di Remote Control.",
+      "context": "Bash",
+      "alias": "versioni"
+    },
+    {
+      "id": "updates",
+      "area": "Sistema",
+      "title": "Controllare come aggiornare Codex",
+      "keywords": "codex-update pacman aggiornamento utente boot systemd",
+      "usage": "Verifica il percorso attivo e consulta la guida prima di scegliere il metodo di aggiornamento.",
+      "example": "command -v codex\ncodex update --help",
+      "note": "codex-update è un componente opzionale separato. Concludi le chat prima di riavviare il server.",
+      "context": "Bash",
+      "alias": "aggiorna"
+    },
+    {
+      "id": "features",
+      "area": "Sistema",
+      "title": "Scoprire le funzioni disponibili oggi",
+      "keywords": "features flag experiment novità plugin mcp strumenti",
+      "usage": "Le tre righe rispondono a domande diverse. Quali funzioni sono attive? Quali server MCP sono configurati? Quali plugin sono disponibili?",
+      "example": "codex features list\ncodex mcp list\ncodex plugin list",
+      "note": "La lista plugin può consultare cataloghi remoti. Le funzioni sperimentali cambiano e una voce nel catalogo non implica che sia installata.",
+      "context": "Bash",
+      "alias": "funzioni"
+    },
+    {
+      "id": "cloud",
+      "area": "Metodo",
+      "title": "Scegliere dove eseguire il lavoro",
+      "keywords": "cloud ambiente remoto env ssh",
+      "usage": "Se hai un ambiente Cloud disponibile, scegli tra una nuova sessione Cloud e la ripresa di una esistente.",
+      "example": "codex --cloud\ncodex resume --cloud",
+      "note": "Il lavoro viene svolto nel Cloud. Per lavorare nella copia locale del server entra via SSH e usa la CLI locale. Controlla prima quali dati e repository sono disponibili nel Cloud.",
+      "context": "Bash"
+    },
+    {
+      "id": "history",
+      "area": "Storia",
+      "title": "Quali cambiamenti vale la pena provare?",
+      "keywords": "novità storia release versione cambiamenti aggiornamenti differenze vim",
+      "usage": "Percorso selettivo dalle origini alla 0.177.1. I riferimenti sono tappe, non date di prima disponibilità di ogni comando.",
+      "example": "2025      Dal terminale, domande e modifiche sul progetto\n0.44.0    MCP via HTTP e prime attività Cloud\n0.80.0    Biforcazione delle chat nel protocollo app-server\n0.150.0   /copy selettivo e titoli con /rename\n0.174.0   --cloud, /status a schede, /diff affiancato\n0.177.0   Conteggi Vim come 3w e 2dd, cambio di chat migliorato\n0.177.1   Versione di riferimento delle ricette",
+      "note": "Il vecchio help 0.164.0 mostrava cloud e apply come sottocomandi. Nella 0.177.1 cerca --cloud. Rigenera i suggerimenti Bash con la scheda tab.",
+      "context": "Cronologia",
+      "alias": "novita"
+    },
+    {
+      "id": "bridge",
+      "area": "Metodo",
+      "title": "Portare una ricetta in ChatGPT",
+      "keywords": "chatgpt esportare guida contesto consegna prompt",
+      "usage": "Copia una singola scheda o allega il Markdown esportato. Specifica poi il risultato atteso. Nessun invio automatico.",
+      "example": "codexp schema --md\ncodexp --md > guida-codex.md",
+      "note": "Esempio di richiesta per ChatGPT — Usa la scheda schema per preparare uno script Bash che classifichi i test falliti. Mostrami anche la gestione di un JSON incompleto.",
+      "context": "Bash",
+      "alias": "ponte"
+    },
+    {
+      "id": "mcp",
+      "area": "Estensioni",
+      "title": "Quali strumenti posso usare?",
+      "keywords": "server protocollo elenco mcp tools",
+      "usage": "Un server MCP espone strumenti o risorse a Codex. Controlla prima i server configurati. Nella chat usa /mcp per vedere quello che la sessione offre.",
+      "example": "codexp mcp\ncodex mcp get --help",
+      "note": "Un server configurato può essere disabilitato o non connesso. Per condividere un elenco usa codexp mcp, che mostra nomi e stato senza gli argomenti di avvio.",
+      "context": "Bash"
+    },
+    {
+      "id": "skill",
+      "area": "Estensioni",
+      "title": "Trasformare una procedura in una Skill",
+      "keywords": "skill istruzioni SKILL.md workflow",
+      "usage": "In un progetto prepara .agents/skills/verifica-cli/SKILL.md con il contenuto qui sotto. Ripeti una procedura comune senza riscriverla in ogni incarico.",
+      "example": "---\nname: verifica-cli\ndescription: Verifica help e completamenti della CLI.\n---\nConfronta --help con i completamenti Bash.\nRiporta opzioni mancanti e test ripetibili.",
+      "note": "Richiama $verifica-cli nella chat. Verifica con /skills cosa è disponibile nella sessione. codexp skill elenca file locali, non lo stato di caricamento.",
+      "context": "File Markdown"
+    },
+    {
+      "id": "plugin",
+      "area": "Estensioni",
+      "title": "Distinguere plugin disponibili e installati",
+      "keywords": "plugin skill mcp marketplace catalogo",
+      "usage": "Un plugin può riunire Skill, app e server MCP. Confronta i plugin installati e i marketplace considerati da Codex.",
+      "example": "codexp plugin\ncodex plugin marketplace list",
+      "note": "Per includere anche i plugin disponibili nel catalogo usa codex plugin list --available --json. Può contattare servizi remoti.",
+      "context": "Bash"
+    },
+    {
+      "id": "hooks",
+      "area": "Estensioni",
+      "title": "Capire quando parte una procedura",
+      "keywords": "hook eventi automazione",
+      "usage": "Apri la vista degli hook nella chat. Verifica quali azioni sono associate a eventi come la chiusura di un turno.",
+      "example": "/hooks",
+      "note": "Una Skill descrive un metodo riutilizzabile. Un hook reagisce a un evento e può eseguire comandi. Controlla il codice prima di abilitarlo.",
+      "context": "Dentro Codex"
+    },
+    {
+      "id": "mac",
+      "area": "Sistema",
+      "title": "Aprire Codex Experience dal Mac",
+      "keywords": "macbook ssh terminale finestra x11",
+      "usage": "Sostituisci dev@example.org con la tua destinazione SSH. -t assegna un terminale interattivo.",
+      "example": "ssh -t dev@example.org codexp",
+      "note": "Per copiare un esempio sul Mac usa ssh dev@example.org codexp example tab | pbcopy.",
+      "context": "Terminale Mac"
+    },
+    {
+      "id": "export",
+      "area": "Shell",
+      "title": "Usare il ricettario da uno script",
+      "keywords": "xp codexp json markdown copia",
+      "usage": "Esporta un esempio, una scheda per ChatGPT o un indice JSON. Le ricette sono testo e non vengono avviate.",
+      "example": "xp esempio tab\nxp schema --md\nxp --json | jq -r '.recipes[].title'",
+      "note": "Se vuoi mantenere un tuo catalogo salva xp --json in un file e imposta CODEXP_BOOK con il suo percorso.",
+      "context": "Bash"
+    }
+  ],
+  "sources": [
+    [
+      "Origini",
+      "https://openai.com/index/introducing-o3-and-o4-mini/"
+    ],
+    [
+      "Comandi e opzioni",
+      "https://developers.openai.com/codex/cli/reference/"
+    ],
+    [
+      "Comandi nella chat",
+      "https://developers.openai.com/codex/cli/slash-commands/"
+    ],
+    [
+      "Automazione",
+      "https://developers.openai.com/codex/noninteractive/"
+    ],
+    [
+      "Manuale",
+      "https://developers.openai.com/codex/codex-manual.md"
+    ],
+    [
+      "0.44.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.44.0"
+    ],
+    [
+      "0.80.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.80.0"
+    ],
+    [
+      "0.150.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.150.0"
+    ],
+    [
+      "0.174.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    ],
+    [
+      "0.177.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    ],
+    [
+      "0.177.1",
+      "https://github.com/openai/codex/releases/tag/rust-v0.177.1"
+    ]
+  ]
+}

@@ -1,0 +1,58 @@
+.TH CODEXP 1 "2026-12-11" "Codex Experience 0.2.0"
+.SH NAME
+codexp, xp \- consulta le ricette e gestisci Codex CLI dal terminale
+.SH SYNOPSIS
+.B codexp
+.RI [ comando ]
+.RI [ argomenti ]
+.br
+.B xp
+.RI [ scheda ]
+.RB [ \-\-md | \-\-json ]
+.SH DESCRIZIONE
+Con un terminale interattivo, apre Codex Experience. Con output reindirizzato
+stampa l'indice. xp e codexp eseguono lo stesso programma.
+Le ricette sono testo. Il catalogo indipendente serve anche per ChatGPT.
+.SH COMANDI
+.TP
+.B elenco, cerca PAROLE, ricetta ID, esempio ID
+Elenca, filtra o stampa una scheda oppure il solo esempio.
+Usa ricetta per distinguere una scheda da un comando omonimo.
+.TP
+.B stato
+Mostra CLI, server e pacchetti locali dal contesto attivo.
+.TP
+.B mcp, plugin, skill
+Elenca server MCP configurati, plugin installati o file SKILL.md locali.
+Verifica la disponibilità effettiva nella chat con /mcp e /skills.
+.TP
+.B doctor [rete]
+Avvia la diagnosi sintetica o le prove di rete. Può contattare il provider.
+.TP
+.B update [check|status]
+Consulta lo stato corrente oppure la ricevuta della coda gestita.
+Per avviare un aggiornamento interattivo apri la sezione 5.
+.TP
+.B fonti
+Riferimenti del ricettario.
+.SH TASTI
+1–6, Tab o frecce laterali per cambiare sezione.
+Usa / per cercare, su e giù per scegliere, Invio per aprire,
+Pagina su e giù per scorrere, Esc per tornare, q per uscire.
+Per aggiornare conferma con s, poi segui codex-update in un terminale
+indipendente. Il riavvio può interrompere le chat.
+.SH ESEMPI
+.nf
+xp cerca bash
+xp esempio tab
+xp ricetta plugin
+xp schema \-\-md
+xp \-\-json
+.fi
+.SH FILES
+Ricettario incorporato, esportabile con xp --json.
+.SH ENVIRONMENT
+CODEXP_BOOK seleziona un altro ricettario JSON.
+.SH SEE ALSO
+.BR codex-update (1),
+.BR ssh (1)

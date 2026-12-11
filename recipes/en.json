@@ -1,0 +1,391 @@
+{
+  "version": "0.177.1",
+  "recipes": [
+    {
+      "id": "tab",
+      "area": "Shell",
+      "title": "Complete Codex commands with Tab",
+      "keywords": "tab command",
+      "usage": "Load completions from the active CLI in this Bash session.",
+      "example": "command -v codex\nsource <(codex completion bash)\ncomplete -p codex",
+      "note": "Type codex qu and press Tab. Expect queue. Run codex completion --help to see other shells.",
+      "context": "Bash"
+    },
+    {
+      "id": "tab-script",
+      "area": "Shell",
+      "title": "Add Tab completion to your own command",
+      "keywords": "tab-script log_demo()",
+      "usage": "Try the function in a fresh Bash shell. Replace the verb list with your own subcommands.",
+      "example": "log_demo() { printf 'Choice: %s\\n' \"$1\"; }\ncomplete -W 'today yesterday errors' log_demo\nlog_demo today",
+      "note": "Type log_demo er and press Tab. For position-aware completion use complete -F and inspect COMP_WORDS and COMP_CWORD.",
+      "context": "Bash"
+    },
+    {
+      "id": "pipe",
+      "area": "Shell",
+      "title": "Turn a staged diff into release notes",
+      "keywords": "pipe git",
+      "usage": "Inspect the change summary first. Only pipe content you intend to send to the model.",
+      "example": "git diff --cached --stat\ngit diff --cached | codex exec -s read-only 'Write three user-facing highlights.'",
+      "note": "With an explicit prompt, stdin adds context. With codex exec - it supplies the prompt. Skip the second line when nothing is staged.",
+      "context": "Bash"
+    },
+    {
+      "id": "answer",
+      "area": "Shell",
+      "title": "Save only the final answer",
+      "keywords": "answer note=$(mktemp)",
+      "usage": "In a repository, write a note to a new temporary file.",
+      "example": "note=$(mktemp) && codex exec -s read-only -o \"$note\" 'Which test covers the CLI?' && cat \"$note\"",
+      "note": "Check the exit status before reading the result. See events for live progress.",
+      "context": "Bash"
+    },
+    {
+      "id": "events",
+      "area": "Shell",
+      "title": "Read job progress in a pipeline",
+      "keywords": "events (",
+      "usage": "Use jq to print event types as the job runs.",
+      "example": "(\n  set -o pipefail\n  codex exec --json -s read-only 'Describe the tests.' |\n    jq -r '.type'\n)",
+      "note": "Each line is a JSON event. pipefail preserves failures. For a single structured response see schema.",
+      "context": "Bash"
+    },
+    {
+      "id": "schema",
+      "area": "Shell",
+      "title": "Get structured JSON for a script",
+      "keywords": "schema d=$(mktemp",
+      "usage": "Ask for the test command in a specific format. Save the final object separately from the event stream.",
+      "example": "d=$(mktemp -d) && (\n  set -e\n  cat > \"$d/schema.json\" <<'JSON'\n{\n  \"type\":\"object\",\n  \"properties\":{\"test\":{\"type\":\"string\"}},\n  \"required\":[\"test\"],\n  \"additionalProperties\":false\n}\nJSON\n  codex exec -s read-only --output-schema \"$d/schema.json\" \\\n    -o \"$d/out.json\" 'Give the test command or unknown.'\n  jq -er '.test' \"$d/out.json\"\n)",
+      "note": "The schema constrains shape. Review the suggested command yourself. Never pass model output to eval.",
+      "context": "Bash"
+    },
+    {
+      "id": "resume",
+      "area": "Sessions",
+      "title": "Find work started elsewhere",
+      "keywords": "resume codex",
+      "usage": "Include other directories and sessions started by scripts in the picker.",
+      "example": "codex resume --all --include-non-interactive",
+      "note": "Use codex resume \"Exact title\" when you know the name. Choose explicitly when several tasks are active.",
+      "context": "Bash"
+    },
+    {
+      "id": "fork",
+      "area": "Sessions",
+      "title": "Explore a second solution",
+      "keywords": "fork codex",
+      "usage": "Fork a conversation and give the experiment its own Git worktree.",
+      "example": "codex fork --worktree",
+      "note": "A fork branches chat history. The worktree isolates files. Check git status in the new directory, especially if local edits existed.",
+      "context": "Bash"
+    },
+    {
+      "id": "queue",
+      "area": "Sessions",
+      "title": "Leave a follow-up for a session",
+      "keywords": "queue codex",
+      "usage": "Replace the sample name with the exact title or UUID of an existing thread.",
+      "example": "codex queue --thread 'Bash guide' --message 'Also check a shell without .bashrc.'",
+      "note": "This queues a real message. --resume also attempts to resume work. Successful queueing alone does not confirm that the session resumed.",
+      "context": "Bash"
+    },
+    {
+      "id": "agents",
+      "area": "Sessions",
+      "title": "Switch between ongoing tasks",
+      "keywords": "agents codex",
+      "usage": "Open the built-in session overview to switch between a review and another task.",
+      "example": "codex agents",
+      "note": "For a quick question while work continues, see side.",
+      "context": "Bash"
+    },
+    {
+      "id": "side",
+      "area": "Sessions",
+      "title": "Ask a question without changing the main task",
+      "keywords": "side /side",
+      "usage": "Open a side conversation while the main chat continues.",
+      "example": "/side Why use a Bash array here?",
+      "note": "Unavailable inside another side chat or in review mode. For a longer alternative see fork.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "context",
+      "area": "Sessions",
+      "title": "Make room in a long conversation",
+      "keywords": "context /status",
+      "usage": "Check session status. Ask for a summary of constraints and verified results before compacting.",
+      "example": "/status\n/compact",
+      "note": "Use one command at a time. Save exact details such as hashes and test results in a file.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "archive",
+      "area": "Sessions",
+      "title": "Hide a finished task and restore it",
+      "keywords": "archive codex",
+      "usage": "Archive a finished conversation. Use the second line to bring it back later.",
+      "example": "codex archive 'Bash guide'\ncodex unarchive 'Bash guide'",
+      "note": "Choose one line and replace the title. Use a UUID for ambiguous names.",
+      "context": "Bash"
+    },
+    {
+      "id": "review",
+      "area": "Git",
+      "title": "Review a change before handoff",
+      "keywords": "review codex",
+      "usage": "Choose a review of local changes, differences from a base branch, or the latest commit.",
+      "example": "codex review --uncommitted\ncodex review --base main\ncodex review --commit HEAD",
+      "note": "The first option includes untracked files. Inspect git status --short first. Use /diff in a chat to see changes directly.",
+      "context": "Bash"
+    },
+    {
+      "id": "worktree",
+      "area": "Git",
+      "title": "Try a change in a separate checkout",
+      "keywords": "worktree codex",
+      "usage": "Start a task from a Git repository without disturbing other work.",
+      "example": "codex --worktree 'Add --dry-run and test empty input.'",
+      "note": "Use git worktree list to locate changes. Integration into the main branch is a separate step.",
+      "context": "Bash"
+    },
+    {
+      "id": "plan",
+      "area": "Workflow",
+      "title": "Agree on a finish line",
+      "keywords": "plan /plan",
+      "usage": "Use /plan to clarify requirements. Once criteria are testable, try /goal if your client offers it.",
+      "example": "/plan Design a log rotation CLI. Identify edge cases.\n/goal Implement it until tests for empty logs, paths with spaces and dry runs pass.",
+      "note": "Use these steps separately. Include a stopping condition.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "copy",
+      "area": "Workflow",
+      "title": "Copy one code block",
+      "keywords": "copy /copy",
+      "usage": "Open the picker for a response, code block or quotation.",
+      "example": "/copy",
+      "note": "Over SSH check where clipboard content lands. Ctrl+G can open a configured editor for long prompts.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "instructions",
+      "area": "Workflow",
+      "title": "Reuse project conventions",
+      "keywords": "instructions /init",
+      "usage": "Start an AGENTS.md in a new project. Review it and specify local conventions and test commands.",
+      "example": "/init",
+      "note": "Use /skills for reusable procedures. Put team skills in .agents/skills and personal ones in ~/.agents/skills. Review the diff.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "image",
+      "area": "Workflow",
+      "title": "Compare a screenshot with your code",
+      "keywords": "image codex",
+      "usage": "Attach a local screenshot and ask where to look in the source.",
+      "example": "codex -s read-only -i ./mobile.png 'Which CSS rule could clip the toolbar?'",
+      "note": "Remove sensitive details from images first. Include the viewport width when reporting layout issues.",
+      "context": "Bash"
+    },
+    {
+      "id": "profile",
+      "area": "Workflow",
+      "title": "Use settings for a specific task",
+      "keywords": "profile codex",
+      "usage": "With a review.config.toml in your Codex home, layer it over the base settings for this invocation.",
+      "example": "codex -p review --strict-config -s read-only",
+      "note": "Strict mode catches unknown fields. See codex exec --help for --ignore-user-config.",
+      "context": "Bash"
+    },
+    {
+      "id": "terminal",
+      "area": "Shell",
+      "title": "Keep terminal scrollback over SSH",
+      "keywords": "terminal codex",
+      "usage": "Run the interface inline to keep earlier terminal output accessible.",
+      "example": "codex --no-alt-screen",
+      "note": "Useful in terminal multiplexers. See doctor for a compact diagnostic report.",
+      "context": "Bash"
+    },
+    {
+      "id": "doctor",
+      "area": "System",
+      "title": "Diagnose a local issue",
+      "keywords": "doctor codex",
+      "usage": "Choose a summary, a network test or a JSON report. Checks can contact configured services.",
+      "example": "codex doctor --summary\ncodex doctor --network-only\ncodex doctor --json",
+      "note": "Add --ascii --no-color in a basic terminal. Review paths and project names before sharing output.",
+      "context": "Bash"
+    },
+    {
+      "id": "versions",
+      "area": "System",
+      "title": "Compare the CLI and the running server",
+      "keywords": "versions type",
+      "usage": "A new shell may use a newer CLI while the previous server is still running.",
+      "example": "type -a codex\ncodex --version\ncodex app-server daemon version",
+      "note": "Compare cliVersion and appServerVersion. A direct server can report a null managedCodexVersion. SSH connectivity does not establish Remote Control status.",
+      "context": "Bash"
+    },
+    {
+      "id": "updates",
+      "area": "System",
+      "title": "Check how to update Codex",
+      "keywords": "updates command",
+      "usage": "Check which executable is active. Consult the update help and use the installation method appropriate to your system.",
+      "example": "command -v codex\ncodex update --help",
+      "note": "The optional codex-update helper is a separate integration. Finish active work before restarting a server.",
+      "context": "Bash"
+    },
+    {
+      "id": "features",
+      "area": "System",
+      "title": "Discover features and tools",
+      "keywords": "features codex",
+      "usage": "Inspect effective flags, configured MCP servers and available plugins.",
+      "example": "codex features list\ncodex mcp list\ncodex plugin list",
+      "note": "Catalogs may contact remote services. Listed plugins may still need installation. Experimental features can change.",
+      "context": "Bash"
+    },
+    {
+      "id": "cloud",
+      "area": "Workflow",
+      "title": "Choose where work runs",
+      "keywords": "cloud codex",
+      "usage": "If Cloud is available, choose between starting a new Cloud session and resuming one.",
+      "example": "codex --cloud\ncodex resume --cloud",
+      "note": "Check which repositories and data are available in the selected environment. For local work on an SSH host use its CLI.",
+      "context": "Bash"
+    },
+    {
+      "id": "history",
+      "area": "History",
+      "title": "Changes worth trying",
+      "keywords": "history 2025",
+      "usage": "Selected milestones through 0.177.1, not necessarily the first release of each feature.",
+      "example": "2025      Coding in the terminal\n0.44.0    HTTP MCP and early Cloud tasks\n0.80.0    Conversation forks in the app-server protocol\n0.150.0   Selective /copy and titles with /rename\n0.174.0   --cloud, tabbed /status and side-by-side /diff\n0.177.0   Vim counts and improvements to chat switching\n0.177.1   Cookbook reference version",
+      "note": "The 0.164.0 help listed cloud and apply as subcommands. In 0.177.1 look for --cloud. Refresh shell completions with tab.",
+      "context": "Timeline"
+    },
+    {
+      "id": "bridge",
+      "area": "Workflow",
+      "title": "Bring a recipe into ChatGPT",
+      "keywords": "bridge codexp",
+      "usage": "Copy one card or attach the exported Markdown. Nothing is sent automatically.",
+      "example": "codexp schema --md\ncodexp --md > codex-guide.md",
+      "note": "Try asking for a Bash script based on the schema card, including handling for incomplete JSON.",
+      "context": "Bash"
+    },
+    {
+      "id": "mcp",
+      "area": "Extensions",
+      "title": "Which tools are configured?",
+      "keywords": "mcp codexp",
+      "usage": "MCP servers expose tools or resources. Inspect configuration first, then use /mcp in a chat to check what is available.",
+      "example": "codexp mcp\ncodex mcp get --help",
+      "note": "A configured server can be disabled or offline. codexp mcp prints only names and enabled states.",
+      "context": "Bash"
+    },
+    {
+      "id": "skill",
+      "area": "Extensions",
+      "title": "Turn a procedure into a skill",
+      "keywords": "skill ---",
+      "usage": "Use this content in .agents/skills/check-cli/SKILL.md inside a project to make a common check reusable.",
+      "example": "---\nname: check-cli\ndescription: Check CLI help and shell completions.\n---\nCompare --help with Bash completions.\nReport missing flags and reproducible tests.",
+      "note": "Invoke $check-cli in chat. Check /skills for availability. codexp skill reports files on disk.",
+      "context": "Markdown file"
+    },
+    {
+      "id": "plugin",
+      "area": "Extensions",
+      "title": "Distinguish available and installed plugins",
+      "keywords": "plugin codexp",
+      "usage": "A plugin can bundle skills, apps and MCP servers. Compare installed plugins with configured marketplaces.",
+      "example": "codexp plugin\ncodex plugin marketplace list",
+      "note": "Use codex plugin list --available --json to include other catalog entries. This can contact remote services.",
+      "context": "Bash"
+    },
+    {
+      "id": "hooks",
+      "area": "Extensions",
+      "title": "Check when automation runs",
+      "keywords": "hooks /hooks",
+      "usage": "Open the hooks view to inspect actions linked to lifecycle events.",
+      "example": "/hooks",
+      "note": "Skills describe procedures. Hooks can execute commands in response to events. Review code before enabling it.",
+      "context": "Inside Codex"
+    },
+    {
+      "id": "mac",
+      "area": "System",
+      "title": "Use Codexp from a Mac",
+      "keywords": "mac ssh",
+      "usage": "Replace dev@example.org with your SSH destination. The -t option allocates an interactive terminal.",
+      "example": "ssh -t dev@example.org codexp",
+      "note": "To copy one example from the server, use ssh dev@example.org codexp example tab followed by a pipe to pbcopy.",
+      "context": "Mac Terminal"
+    },
+    {
+      "id": "export",
+      "area": "Shell",
+      "title": "Use the cookbook in a script",
+      "keywords": "export xp",
+      "usage": "Export a code sample, Markdown for ChatGPT or a JSON index. Recipes are plain text.",
+      "example": "xp example tab\nxp schema --md\nxp --json | jq -r '.recipes[].title'",
+      "note": "Save xp --json to a file and set CODEXP_BOOK to its path to use your own collection.",
+      "context": "Bash"
+    }
+  ],
+  "sources": [
+    [
+      "Origins",
+      "https://openai.com/index/introducing-o3-and-o4-mini/"
+    ],
+    [
+      "CLI reference",
+      "https://developers.openai.com/codex/cli/reference/"
+    ],
+    [
+      "Slash commands",
+      "https://developers.openai.com/codex/cli/slash-commands/"
+    ],
+    [
+      "Automation",
+      "https://developers.openai.com/codex/noninteractive/"
+    ],
+    [
+      "Manual",
+      "https://developers.openai.com/codex/codex-manual.md"
+    ],
+    [
+      "0.44.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.44.0"
+    ],
+    [
+      "0.80.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.80.0"
+    ],
+    [
+      "0.150.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.150.0"
+    ],
+    [
+      "0.174.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    ],
+    [
+      "0.177.0",
+      "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    ],
+    [
+      "0.177.1",
+      "https://github.com/openai/codex/releases/tag/rust-v0.177.1"
+    ]
+  ]
+}

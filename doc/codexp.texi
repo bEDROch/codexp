@@ -1,0 +1,31 @@
+\input texinfo
+@setfilename codexp.info
+@settitle Codex Experience
+@documentlanguage en
+@dircategory Utilities
+@direntry
+* codexp: (codexp). Terminal companion for Codex CLI.
+@end direntry
+@node Top
+@top Codex Experience
+Run @command{codexp} or @command{xp}. Press / to find a recipe.
+@menu
+* Recipes:: Find and export examples.
+* Tools:: Read the current environment.
+* Maintenance:: Manage the current account.
+@end menu
+@node Recipes
+@chapter Recipes
+Try @command{xp search shell} and @command{xp example tab}.
+Recipes are text. Set @env{CODEXP_BOOK} to a custom JSON file
+based on @command{xp --json}. Use @command{xp --lang it} for Italian.
+@node Tools
+@chapter Tools
+Use @command{xp status}, @command{xp plugin}, @command{xp mcp} and
+@command{xp skill}. Confirm availability in your session with /skills and /mcp.
+Doctor and marketplace queries can contact external services.
+@node Maintenance
+@chapter Maintenance
+Tab 5 displays update help or integrates with an optional codex-update
+executable. Save active work and use a separate terminal before restarting.
+@bye

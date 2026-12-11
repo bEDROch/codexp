@@ -1,0 +1,48 @@
+.TH CODEXP 1 "2026-12-11" "Codex Experience 0.2.0"
+.SH NAME
+codexp, xp \- explore Codex CLI recipes, commands and diagnostics
+.SH SYNOPSIS
+.B codexp
+.RI [ command ]
+.RI [ arguments ]
+.RB [ \-\-lang " language" ]
+.SH DESCRIPTION
+Open Codex Experience in an interactive terminal, or print the index
+when output is redirected. The Arch package also installs xp.
+.SH COMMANDS
+.TP
+.B list, search WORDS, recipe ID, example ID
+List, filter, read a recipe or print its example. Use
+.B \-\-md
+or
+.B \-\-json
+to export the cookbook.
+.TP
+.B status
+Inspect the CLI and running server.
+.TP
+.B mcp, plugin, skill
+Inspect MCP names, installed plugins and local skills.
+.TP
+.B doctor [network]
+Run diagnostics that may contact configured services.
+.TP
+.B update [check|status]
+Query the separate codex-update helper if installed.
+.TP
+.B sources
+List cookbook references.
+.SH NAVIGATION
+Use 1–6 or Tab to change sections, / to search, arrows and Enter to open
+a selection, Esc to return and q to quit. The Update tab asks before
+starting interactive maintenance, which can disconnect clients.
+.SH EXAMPLES
+.nf
+codexp example schema
+codexp search shell
+codexp \-\-lang it \-\-md
+.fi
+.SH ENVIRONMENT
+CODEXP_LANG sets the language. CODEXP_BOOK selects a custom JSON cookbook.
+.SH SEE ALSO
+.BR ssh (1)

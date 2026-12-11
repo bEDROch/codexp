@@ -1,0 +1,18 @@
+[package]
+name = "codexp"
+description = "Codex Experience · tools and recipes for Codex CLI"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/bEDROch/codexp"
+rust-version = "1.91"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28.1"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+textwrap = {version="0.16", default-features=false, features=["unicode-width"]}
+
+[profile.release]
+strip = true

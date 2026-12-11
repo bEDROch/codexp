@@ -1,0 +1,12 @@
+#compdef codexp xp
+local -a choices
+case $CURRENT in
+  2) choices=(list search recipe example status doctor update plugin mcp skill sources --lang --md --json --help --version) ;;
+  3) case $words[2] in
+       doctor) choices=(network) ;;
+       update) choices=(check status) ;;
+       recipe|example|ricetta|esempio) choices=(${(f)"$(command codexp list | awk '{print $1}')"});;
+       *) choices=(--md --json) ;;
+     esac ;;
+esac
+_describe 'Codex Experience' choices
