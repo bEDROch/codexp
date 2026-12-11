@@ -128,7 +128,7 @@
   "only_cli": "CLI only. No running server detected.",
   "Plan_title": "Preview update",
   "Plan_hint": "Check the npm registry. No install or restart.",
-  "update_help": "Codexp · Built-in Update Manager\nxp update [VERSION]    Prepare latest or stable X.Y.Z, then ask before switching\nxp update check        Local CLI, daemon, server, Remote Control and boot\nxp update plan         Preview the npm target without installing\nxp update boot         Inspect startup and login policy\nxp update restart      Restart only, after confirmation\nxp update status [ID] [--watch]   Inspect the latest or specified receipt\nxp update confirm [ID]            Resume a managed request within ten minutes\nUse --json with check, plan or a single status. codex-update check defaults to JSON.\nLinux x86_64 · current user only. Close chats before confirming.\nA managed request runs in the background even with redirected input.",
+  "update_help": "Codexp · Built-in Update Manager\nxp update [VERSION]    Prepare latest or stable X.Y.Z, then ask before switching\nxp update check        Local CLI, daemon, server, Remote Control and boot\nxp update plan         Preview the npm target without installing\nxp update boot         Inspect startup and login policy\nxp update restart      Restart only, after confirmation\nxp update status [ID] [--watch]   Inspect the latest or specified receipt\nxp update confirm [ID]            Resume a managed request within ten minutes\nUse --json with check, plan or a single status.\nLinux x86_64 · current user only. Close chats before confirming.\nA managed request runs in the background even with redirected input.",
   "personal_npm": "personal npm",
   "system_cli": "system",
   "managed_mode": "managed",

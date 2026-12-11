@@ -128,7 +128,7 @@
   "only_cli": "Solo CLI. Nessun server attivo rilevato.",
   "Plan_title": "Anteprima aggiornamento",
   "Plan_hint": "Consulta il registro npm. Nessuna installazione o riavvio.",
-  "update_help": "Codexp · Gestore aggiornamenti integrato\nxp update [VERSIONE]   Prepara latest o la stabile X.Y.Z e chiede conferma\nxp update check        CLI, daemon, server, Remote Control e boot locali\nxp update plan         Anteprima della versione npm senza installare\nxp update boot         Verifica avvio e login\nxp update restart      Solo riavvio con conferma\nxp update status [ID] [--watch]   Ultima ricevuta o richiesta specifica\nxp update confirm [ID]            Riprendi la conferma gestita entro dieci minuti\nUsa --json con check, plan o status singolo. codex-update check restituisce JSON.\nLinux x86_64 · solo utente corrente. Chiudi le chat prima della conferma.\nUna richiesta gestita procede in background anche con input reindirizzato.",
+  "update_help": "Codexp · Gestore aggiornamenti integrato\nxp update [VERSIONE]   Prepara latest o la stabile X.Y.Z e chiede conferma\nxp update check        CLI, daemon, server, Remote Control e boot locali\nxp update plan         Anteprima della versione npm senza installare\nxp update boot         Verifica avvio e login\nxp update restart      Solo riavvio con conferma\nxp update status [ID] [--watch]   Ultima ricevuta o richiesta specifica\nxp update confirm [ID]            Riprendi la conferma gestita entro dieci minuti\nUsa --json con check, plan o status singolo.\nLinux x86_64 · solo utente corrente. Chiudi le chat prima della conferma.\nUna richiesta gestita procede in background anche con input reindirizzato.",
   "personal_npm": "npm personale",
   "system_cli": "di sistema",
   "managed_mode": "gestito",

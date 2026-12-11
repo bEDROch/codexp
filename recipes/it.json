@@ -253,7 +253,7 @@
       "id": "updates",
       "area": "Sistema",
       "title": "Controllare come aggiornare Codex",
-      "keywords": "codex-update npm pacman systemd boot restart remote control aggiornamento riavvio",
+      "keywords": "npm pacman systemd boot restart remote control aggiornamento riavvio",
       "usage": "Confronta CLI attiva e server in esecuzione. Consulta la versione stabile su npm prima di cambiare qualcosa.",
       "example": "codexp update check\ncodexp update plan\ncodexp update boot",
       "note": "Usa codexp update da un terminale separato. Concludi le chat prima del riavvio. Dopo la riconnessione esegui codexp update status.",
