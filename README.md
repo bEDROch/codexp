@@ -4,7 +4,7 @@
 
 Find a Codex CLI command by what you want to do. Browse 34 recipes, inspect local tools and run diagnostics from a Linux terminal, including over SSH.
 
-**0.3.0 — Built-in Update Manager** is an early preview. This independent community project is not affiliated with or endorsed by OpenAI.
+**0.3.1 — Built-in Update Manager** is an early preview. This independent community project is not affiliated with or endorsed by OpenAI.
 
 ```text
  XP    Codex Experience   demo
@@ -20,22 +20,22 @@ Find a Codex CLI command by what you want to do. Browse 34 recipes, inspect loca
 
 ## Try it
 
-**Portable for Linux x86_64.** Download and extract the archive, then run Codexp from the extracted directory. Requires glibc 2.39 or newer and libgcc. [Download the archive](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-linux-x86_64.tar.gz)
+**Portable for Linux x86_64.** Download and extract the archive, then run Codexp from the extracted directory. Requires glibc 2.39 or newer and libgcc. [Download the archive](https://github.com/bEDROch/codexp/releases/download/v0.3.1/codexp-0.3.1-linux-x86_64.tar.gz)
 
 ```sh
-tar -xzf codexp-0.3.0-linux-x86_64.tar.gz
-cd codexp-0.3.0-linux-x86_64
+tar -xzf codexp-0.3.1-linux-x86_64.tar.gz
+cd codexp-0.3.1-linux-x86_64
 ./codexp
 ```
 
-**Arch Linux x86_64 package.** Download the unsigned package and install it from your downloads directory. [Download the package](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-1-x86_64.pkg.tar.zst)
+**Arch Linux x86_64 package.** Download the unsigned package and install it from your downloads directory. [Download the package](https://github.com/bEDROch/codexp/releases/download/v0.3.1/codexp-0.3.1-1-x86_64.pkg.tar.zst)
 
 ```sh
-sudo pacman -U ./codexp-0.3.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./codexp-0.3.1-1-x86_64.pkg.tar.zst
 codexp
 ```
 
-To verify a download, save SHA256SUMS in the same directory and run `sha256sum --ignore-missing -c SHA256SUMS`. [Download SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.0/SHA256SUMS)
+To verify a download, save SHA256SUMS in the same directory and run `sha256sum --ignore-missing -c SHA256SUMS`. [Download SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.1/SHA256SUMS)
 
 ### Build from source
 

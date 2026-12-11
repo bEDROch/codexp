@@ -1,7 +1,7 @@
 [package]
 name = "codexp"
 description = "Codex Experience · tools and recipes for Codex CLI"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/bEDROch/codexp"

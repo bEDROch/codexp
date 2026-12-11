@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 · Documentation update
+
+- Refresh the English and Italian manuals, command help, recipes and download instructions.
+
 ## 0.3.0 · Built-in Update Manager
 
 - Integrate Codex maintenance in Rust. Share one engine across tab 5, codexp update and xp update.

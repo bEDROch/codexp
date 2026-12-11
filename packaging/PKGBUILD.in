@@ -1,5 +1,5 @@
 pkgname=codexp
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Codexp · Terminal companion for Codex CLI'
 license=('MIT')

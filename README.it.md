@@ -1,4 +1,4 @@
-# Codexp · Codex Experience 0.3.0
+# Codexp · Codex Experience 0.3.1
 
 [English](README.md) · [Contributi](CONTRIBUTING.md) · [Traduzioni](TRANSLATING.md) · [MIT](LICENSE)
 
@@ -7,22 +7,22 @@ La guida include 34 ricette in italiano e inglese.
 
 ## Prova su Linux
 
-**Portatile per Linux x86_64.** Scarica ed estrai l’archivio, poi avvia Codexp dalla cartella estratta. Richiede glibc 2.39 o successiva e libgcc. [Scarica l’archivio](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-linux-x86_64.tar.gz)
+**Portatile per Linux x86_64.** Scarica ed estrai l’archivio, poi avvia Codexp dalla cartella estratta. Richiede glibc 2.39 o successiva e libgcc. [Scarica l’archivio](https://github.com/bEDROch/codexp/releases/download/v0.3.1/codexp-0.3.1-linux-x86_64.tar.gz)
 
 ```sh
-tar -xzf codexp-0.3.0-linux-x86_64.tar.gz
-cd codexp-0.3.0-linux-x86_64
+tar -xzf codexp-0.3.1-linux-x86_64.tar.gz
+cd codexp-0.3.1-linux-x86_64
 ./codexp
 ```
 
-**Pacchetto Arch Linux x86_64.** Scarica il pacchetto senza firma e installalo dalla cartella dei download. [Scarica il pacchetto](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-1-x86_64.pkg.tar.zst)
+**Pacchetto Arch Linux x86_64.** Scarica il pacchetto senza firma e installalo dalla cartella dei download. [Scarica il pacchetto](https://github.com/bEDROch/codexp/releases/download/v0.3.1/codexp-0.3.1-1-x86_64.pkg.tar.zst)
 
 ```sh
-sudo pacman -U ./codexp-0.3.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./codexp-0.3.1-1-x86_64.pkg.tar.zst
 codexp
 ```
 
-Per verificare il download, salva SHA256SUMS nella stessa cartella ed esegui `sha256sum --ignore-missing -c SHA256SUMS`. [Scarica SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.0/SHA256SUMS)
+Per verificare il download, salva SHA256SUMS nella stessa cartella ed esegui `sha256sum --ignore-missing -c SHA256SUMS`. [Scarica SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.1/SHA256SUMS)
 
 ### Compilare dai sorgenti
 
