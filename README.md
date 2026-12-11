@@ -20,6 +20,25 @@ Find a Codex CLI command by what you want to do. Browse 34 recipes, inspect loca
 
 ## Try it
 
+**Portable for Linux x86_64.** Download and extract the archive, then run Codexp from the extracted directory. Requires glibc 2.39 or newer and libgcc. [Download the archive](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-linux-x86_64.tar.gz)
+
+```sh
+tar -xzf codexp-0.3.0-linux-x86_64.tar.gz
+cd codexp-0.3.0-linux-x86_64
+./codexp
+```
+
+**Arch Linux x86_64 package.** Download the unsigned package and install it from your downloads directory. [Download the package](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-1-x86_64.pkg.tar.zst)
+
+```sh
+sudo pacman -U ./codexp-0.3.0-1-x86_64.pkg.tar.zst
+codexp
+```
+
+To verify a download, save SHA256SUMS in the same directory and run `sha256sum --ignore-missing -c SHA256SUMS`. [Download SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.0/SHA256SUMS)
+
+### Build from source
+
 On Linux with Rust 1.91 or newer, Cargo, a C linker and GNU coreutils:
 
 ```sh
@@ -75,15 +94,14 @@ The executable your shell finds, the daemon installed on disk and the server han
 | `xp update status [ID] [--watch]` | Read a receipt or follow one request after reconnecting. |
 | `xp update confirm [ID]` | Return to the prompt for a pending managed request. |
 
-**Change from 0.2.0** — use `xp update check` in monitoring scripts. Bare `xp update` now starts a guided update. Use `--json` for check, plan, boot or one status. The Arch build and portable bundle include `codex-update` as another entry point to this binary. Its `check` retains JSON output for installed profiles. Cargo installs only `codexp`. If available, add `alias codex-update='codexp update'` for interactive use with explicit `check --json`, or use a symlink for legacy scripts.
+**Change from 0.2.0** — use `xp update check` in monitoring scripts. Bare `xp update` now starts a guided update. Use `--json` for check, plan, boot or one status.
 
 ### Scope and recovery
 
 * Linux x86_64, standard HOME and CODEX_HOME, GNU coreutils and /usr/bin/npm. Only the current user's recognized npm launcher in ~/.local/bin is managed. A system CLI in /usr/bin with a personal profile can be used to create a newer personal copy with consent. Other layouts are inspection only. Codexp never upgrades the system package or changes boot or Remote Control settings.
 * A managed update requires a running, aligned PID-based daemon, its native auto-updater disabled and a working systemd user manager. A transient service prepares the package even when the terminal disconnects. Finish work and answer `no` to the open-chats question within ten minutes of preparation. A direct local server instead uses a foreground flow and separate restart confirmation. Save work before disconnecting clients.
 * The manager checks stable versions, registry metadata, npm lock integrity, executable versions and process identity. It rejects downgrades. Review `xp update check` after reconnecting. Remote Control is a connection state. Boot detection covers systemd user units with codex in their name that start the personal daemon. Unknown means unverified.
-* Receipts normally live under ~/.local/state/codex-update. Existing staged launchers retain their private store. **Keep the active stage directory**. A failed switch may leave components at different versions. Check the receipt and commands.log before retrying. There is no automatic rollback.
-* Before installing the Arch package, check existing ownership of /usr/bin/codex-update and any boot units. Do not overwrite an existing helper or remove its service files as a shortcut. Use the portable build while planning the migration.
+* The command output shows the directory containing the maintenance receipt. **Keep the active stage directory**. A failed switch may leave components at different versions. Check the receipt and commands.log before retrying. There is no automatic rollback.
 
 ## Languages and contributions
 

@@ -7,6 +7,25 @@ La guida include 34 ricette in italiano e inglese.
 
 ## Prova su Linux
 
+**Portatile per Linux x86_64.** Scarica ed estrai l’archivio, poi avvia Codexp dalla cartella estratta. Richiede glibc 2.39 o successiva e libgcc. [Scarica l’archivio](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-linux-x86_64.tar.gz)
+
+```sh
+tar -xzf codexp-0.3.0-linux-x86_64.tar.gz
+cd codexp-0.3.0-linux-x86_64
+./codexp
+```
+
+**Pacchetto Arch Linux x86_64.** Scarica il pacchetto senza firma e installalo dalla cartella dei download. [Scarica il pacchetto](https://github.com/bEDROch/codexp/releases/download/v0.3.0/codexp-0.3.0-1-x86_64.pkg.tar.zst)
+
+```sh
+sudo pacman -U ./codexp-0.3.0-1-x86_64.pkg.tar.zst
+codexp
+```
+
+Per verificare il download, salva SHA256SUMS nella stessa cartella ed esegui `sha256sum --ignore-missing -c SHA256SUMS`. [Scarica SHA256SUMS](https://github.com/bEDROch/codexp/releases/download/v0.3.0/SHA256SUMS)
+
+### Compilare dai sorgenti
+
 Con Rust 1.91 o successivo, Cargo, linker C e GNU coreutils esegui
 
 ```sh
@@ -50,15 +69,14 @@ La CLI selezionata dal PATH, il daemon installato e il server che risponde alle 
 | `xp update status [ID] [--watch]` | Mostra la ricevuta o segue il lavoro anche dopo una riconnessione. |
 | `xp update confirm [ID]` | Riprende la conferma di una richiesta gestita. |
 
-**Cambiamento dalla 0.2.0** — negli script di monitoraggio usa `xp update check`. Ora `xp update` avvia la procedura guidata. Per check, plan, boot e status singolo puoi usare `--json`. La versione portatile e il pacchetto Arch includono il collegamento `codex-update`. Per compatibilità `codex-update check` mantiene l’output JSON con un profilo installato. Cargo installa solo `codexp`.
+**Cambiamento dalla 0.2.0** — negli script di monitoraggio usa `xp update check`. Ora `xp update` avvia la procedura guidata. Per check, plan, boot e status singolo puoi usare `--json`.
 
 ### Ambito e recupero
 
 * Linux x86_64 con HOME e CODEX_HOME standard, GNU coreutils e /usr/bin/npm. La manutenzione riguarda il launcher npm riconosciuto in ~/.local/bin. Se usi /usr/bin/codex con un profilo esistente, Codexp può proporti una copia personale più recente. Gli altri percorsi restano in sola lettura. Pacman, boot e Remote Control rimangono invariati.
 * Il daemon gestito deve essere attivo, con versione installata ed eseguita coincidenti, backend PID, autoUpdateEnabled=false e systemd utente disponibile. Il lavoro prosegue anche se chiudi SSH. Usa un terminale separato, concludi le chat e rispondi `no` alla domanda sui lavori aperti entro dieci minuti dalla preparazione. Con un server diretto resta nel terminale e conferma il riavvio separatamente.
 * Sono verificati versione stabile, origine npm, integrità nel lock, eseguibili e identità del processo. I downgrade sono bloccati. Dopo la riconnessione esegui `xp update check`. Il controllo di avvio riconosce le unità utente systemd con codex nel nome che avviano il daemon personale.
-* Le ricevute sono in ~/.local/state/codex-update oppure nell’archivio privato già usato dal launcher. **Conserva la cartella stage attiva**. In caso di errore controlla receipt.json e commands.log prima di riprovare. Le versioni potrebbero essere diverse e non viene tentato il ripristino automatico.
-* Prima di installare il pacchetto Arch controlla chi possiede /usr/bin/codex-update e le unità di avvio. Se esiste già un pacchetto dedicato, usa la versione portatile fino alla migrazione del servizio.
+* Il comando mostra il percorso della cartella che contiene la ricevuta. **Conserva la cartella stage attiva**. In caso di errore controlla receipt.json e commands.log prima di riprovare. Le versioni potrebbero essere diverse e non viene tentato il ripristino automatico.
 
 ## Estensioni
 
