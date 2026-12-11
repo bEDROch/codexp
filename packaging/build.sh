@@ -8,6 +8,7 @@ install -m755 target/release/codexp dist/codexp
 install -m644 LICENSE README.md README.it.md dist/
 install -m755 'mac/Codex Experience.command' dist/
 ln -sfn codexp dist/xp
+ln -sfn codexp dist/codex-update
 dist/codexp --lang en --md > dist/guide.md
 dist/codexp --lang it --md > dist/guida.md
 cp dist/codexp LICENSE doc/codexp.* doc/_codexp README.md "$staging/"

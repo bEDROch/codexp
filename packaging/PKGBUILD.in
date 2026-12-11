@@ -1,12 +1,12 @@
 pkgname=codexp
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Codexp · Terminal companion for Codex CLI'
 license=('MIT')
 url='https://github.com/bEDROch/codexp'
 arch=('x86_64')
 depends=('glibc' 'gcc-libs' 'coreutils' 'which')
-optdepends=('codex-update: optional maintenance integration' 'openai-codex: system Codex CLI')
+optdepends=('npm: stage personal Codex updates' 'systemd: detached managed updates and boot diagnostics' 'openai-codex: system Codex CLI')
 makedepends=('texinfo')
 options=('!strip' '!debug')
 source=(codexp LICENSE it.1 codexp.1 codexp.texi codexp.bash codexp.fish _codexp README.md)
@@ -17,16 +17,21 @@ build() {
 package() {
     install -Dm755 codexp "$pkgdir/usr/bin/codexp"
     ln -s codexp "$pkgdir/usr/bin/xp"
+    ln -s codexp "$pkgdir/usr/bin/codex-update"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/codexp/LICENSE"
     install -Dm644 it.1 "$pkgdir/usr/share/man/it/man1/codexp.1"
     ln -s codexp.1 "$pkgdir/usr/share/man/it/man1/xp.1"
+    ln -s codexp.1 "$pkgdir/usr/share/man/it/man1/codex-update.1"
     install -Dm644 README.md "$pkgdir/usr/share/doc/codexp/README.md"
     install -Dm644 codexp.1 "$pkgdir/usr/share/man/man1/codexp.1"
     ln -s codexp.1 "$pkgdir/usr/share/man/man1/xp.1"
+    ln -s codexp.1 "$pkgdir/usr/share/man/man1/codex-update.1"
     install -Dm644 codexp.info "$pkgdir/usr/share/info/codexp.info"
     install -Dm644 _codexp "$pkgdir/usr/share/zsh/site-functions/_codexp"
     install -Dm644 codexp.bash "$pkgdir/usr/share/bash-completion/completions/codexp"
     ln -s codexp "$pkgdir/usr/share/bash-completion/completions/xp"
+    ln -s codexp "$pkgdir/usr/share/bash-completion/completions/codex-update"
     install -Dm644 codexp.fish "$pkgdir/usr/share/fish/vendor_completions.d/codexp.fish"
     ln -s codexp.fish "$pkgdir/usr/share/fish/vendor_completions.d/xp.fish"
+    ln -s codexp.fish "$pkgdir/usr/share/fish/vendor_completions.d/codex-update.fish"
 }

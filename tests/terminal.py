@@ -14,11 +14,8 @@ with tempfile.TemporaryDirectory() as tmp:
             plugin) echo '{"installed":[{"name":"ESEMPIO PLUGIN","enabled":true}]}';;
             *) echo "HELP $*";;
             esac''',
-        'codex-update':'''echo "CALL $*" >> "$PWD/calls"
-            test -t 0 && test -t 1 || exit 2
-            echo "CONFERMA NATIVA"
-            read -r x
-            echo "$x" >> "$PWD/calls"'''
+        'codex-update':'''echo UNEXPECTED >> "$PWD/calls"
+            exit 2'''
     }.items():
         p=d/name
         p.write_text('#!/bin/sh\n'+code+'\n')
@@ -36,13 +33,15 @@ with tempfile.TemporaryDirectory() as tmp:
     tm('new-session','-d','-s','test','-x','75','-y','29',
        'env CODEXP_LANG='+lang+' PATH='+shlex.quote(tmp+':/usr/bin:/bin')+' '+shlex.quote(str(binary)))
     try:
-        wait('Server senza versione' if lang=='it' else 'No managed version')
+        wait('CLI           0.177.1')
         keys('/schema','Enter')
         wait('--output-schema')
         keys('3','Down','Enter')
         wait('ESEMPIO PLUGIN')
         keys('4','Enter')
         wait('DIAGNOSI TEST')
+        keys('5','Enter')
+        wait('CLI           0.177.1')
         keys('5','Down','Down','Enter')
         wait('Conferma' if lang=='it' else 'Confirm')
         keys('Escape')
@@ -51,12 +50,10 @@ with tempfile.TemporaryDirectory() as tmp:
         keys('Enter')
         wait('Conferma' if lang=='it' else 'Confirm')
         keys('s' if lang=='it' else 'y')
-        wait('CONFERMA NATIVA')
-        keys('prova','Enter')
         wait('Premi Invio' if lang=='it' else 'Press Enter to return')
         keys('Enter')
         wait('Codex Experience')
-        assert (d/'calls').read_text().splitlines()==['CALL ','prova']
+        assert not (d/'calls').exists()
         tm('resize-window','-t','test','-x','130','-y','36')
         keys('6','Down','Enter')
         wait('HELP agents --help')

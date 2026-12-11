@@ -31,7 +31,6 @@ const PAGES: [&str; 6] = [
 type Entry = (Action, &'static str, &'static str);
 struct App<'a> {
     book: &'a Book,
-    updater: bool,
     user: String,
     page: usize,
     index: usize,
@@ -50,7 +49,6 @@ impl<'a> App<'a> {
     fn new(book: &'a Book, user: String) -> Self {
         Self {
             book,
-            updater: tools::updater_available(),
             user,
             page: 0,
             index: 0,
@@ -71,7 +69,6 @@ impl<'a> App<'a> {
             0 => Some((Action::State, "Overview", "")),
             2 => EXT.get(self.index).copied(),
             3 => DOCTOR.get(self.index).copied(),
-            4 if !self.updater => Some((Action::Help("update"), "Update", "optional")),
             4 => UPDATES.get(self.index).copied(),
             5 => COMMANDS
                 .get(self.index)
@@ -89,7 +86,6 @@ impl<'a> App<'a> {
                     format!("{:11} {}", c.id, c.title)
                 })
                 .collect(),
-            4 if !self.updater => vec!["codex update --help".into()],
             5 => COMMANDS.iter().map(|s| format!("codex {s}")).collect(),
             p => match p {
                 2 => EXT,
@@ -134,7 +130,7 @@ impl<'a> App<'a> {
             Err(mpsc::TryRecvError::Empty) => return false,
             _ => Err(t("interrupted").into()),
         };
-        if *a == Action::State {
+        if matches!(*a, Action::State | Action::Check) {
             self.home = Some(result)
         } else {
             self.result = Some((*a, result))
@@ -275,7 +271,7 @@ impl<'a> App<'a> {
                 add(t(hint), DIM)
             }
             add("", TEXT);
-            let result = if home {
+            let result = if home || a == Action::Check {
                 self.home.as_ref()
             } else {
                 self.result.as_ref().filter(|r| r.0 == a).map(|r| &r.1)
@@ -578,7 +574,6 @@ mod tests {
     fn confirm_only_explicit() {
         let b = book();
         let mut a = App::new(&b, "demo".into());
-        a.updater = true;
         a.go(4);
         for i in 2..=4 {
             a.index = i;

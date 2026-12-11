@@ -12,7 +12,7 @@ Start with [TRANSLATING.md](TRANSLATING.md). For a new recipe choose a short, st
 
 ## Development
 
-Linux, Rust 1.91+, rustfmt, Clippy, Python 3, Bash and tmux. No Codex login is needed for the tests.
+Linux, Rust 1.91+, rustfmt, Clippy, Python 3, a C compiler, Bash and tmux. No Codex login is needed for the tests.
 
 ```sh
 cargo fmt --check
@@ -24,4 +24,4 @@ python3 tests/terminal.py target/debug/codexp en
 python3 tests/terminal.py target/debug/codexp it
 ```
 
-The terminal smoke test uses a private tmux socket and fake executables. Keep real update or login operations out of automation. For Arch packaging install makepkg and texinfo, run `cargo fetch --locked` and then `bash packaging/build.sh`. It builds an unsigned local package.
+The maintenance fixtures use a temporary HOME, fake npm responses, a compiled test server, real local sockets and a PTY. The terminal smoke test uses a private tmux socket and fake commands on PATH. System package and user service checks may read the local environment. Keep real update or login operations out of automation. For Arch packaging install makepkg and texinfo, run `cargo fetch --locked` and then `bash packaging/build.sh`. It builds an unsigned local package.

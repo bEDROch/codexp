@@ -1,13 +1,16 @@
 [package]
 name = "codexp"
 description = "Codex Experience · tools and recipes for Codex CLI"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/bEDROch/codexp"
 rust-version = "1.91"
 
 [dependencies]
+anyhow = "1"
+libc = "0.2"
+tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
 ratatui = "0.29"
 crossterm = "0.28.1"
 serde = {version = "1", features = ["derive"]}

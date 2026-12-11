@@ -2,6 +2,7 @@ use crate::i18n::t;
 mod book;
 mod tools;
 mod ui;
+mod update;
 use book::Book;
 use std::{
     env,
@@ -11,7 +12,33 @@ use std::{
 use tools::{Action, Report};
 mod i18n;
 fn main() -> ExitCode {
-    match dispatch(env::args().skip(1).collect()) {
+    let mut args = env::args().skip(1).collect();
+    if let Err(err) = i18n::init(&mut args) {
+        eprintln!("{err}");
+        return ExitCode::FAILURE;
+    }
+    let alias = env::args_os().next().is_some_and(|s| {
+        std::path::Path::new(&s)
+            .file_name()
+            .is_some_and(|n| n == "codex-update")
+    });
+    let mut code = 0;
+    let result = if alias || args.first().is_some_and(|s| s == "update") {
+        let terms: Vec<_> = args
+            .iter()
+            .skip(usize::from(!alias))
+            .map(String::as_str)
+            .collect();
+        update::run(&terms, alias)
+            .map(|(c, text)| {
+                code = c;
+                text
+            })
+            .map_err(|err| format!("{err:#}"))
+    } else {
+        dispatch(args)
+    };
+    match result {
         Ok(s) => {
             if !s.is_empty() {
                 if let Err(e) = writeln!(io::stdout().lock(), "{s}") {
@@ -20,7 +47,7 @@ fn main() -> ExitCode {
                     }
                 }
             }
-            ExitCode::SUCCESS
+            ExitCode::from(code)
         }
         Err(e) => {
             eprintln!("codexp · {e}");
@@ -28,8 +55,7 @@ fn main() -> ExitCode {
         }
     }
 }
-fn dispatch(mut args: Vec<String>) -> Report {
-    i18n::init(&mut args)?;
+fn dispatch(args: Vec<String>) -> Report {
     let mut terms: Vec<&str> = args.iter().map(String::as_str).collect();
     let md = terms.contains(&"--md");
     let json = terms.contains(&"--json");
@@ -49,8 +75,6 @@ fn dispatch(mut args: Vec<String>) -> Report {
             ["plugin"] => Some(Action::Plugin),
             ["doctor"] => Some(Action::Doctor),
             ["doctor", "network" | "rete"] => Some(Action::Network),
-            ["update"] | ["update", "check"] => Some(Action::Check),
-            ["update", "status"] => Some(Action::Status),
             _ => None,
         };
         if let Some(a) = action {

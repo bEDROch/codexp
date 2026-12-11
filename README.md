@@ -4,7 +4,7 @@
 
 Find a Codex CLI command by what you want to do. Browse 34 recipes, inspect local tools and run diagnostics from a Linux terminal, including over SSH.
 
-**0.2.0 — Open Source Foundation** is an early preview. This independent community project is not affiliated with or endorsed by OpenAI.
+**0.3.0 — Built-in Update Manager** is an early preview. This independent community project is not affiliated with or endorsed by OpenAI.
 
 ```text
  XP    Codex Experience   demo
@@ -56,16 +56,34 @@ Use 1–6 or Tab, arrows to select, Enter to open, Page Up/Down to scroll, Esc t
 | Recipes | `codexp search shell` | Find examples by task, code or keyword. |
 | Extensions | `codexp mcp`, `codexp plugin`, `codexp skill` | Inspect configured MCP names, installed plugin names, local skills and feature flags. |
 | Doctor | `codexp doctor` | Run the summary or use `codexp doctor network` to check connectivity. |
-| Update | Tab 5 | Inspect native update help. Optional integration details below. |
+| Update | Tab 5 | Compare installations, preview npm, review startup and manage updates. |
 | Commands | Tab 6 | Read help from your installed CLI. |
 
 Doctor and plugin discovery can contact configured services. The skills view looks for SKILL.md under user and project skill directories, up to four levels deep. Use /skills and /mcp inside Codex to confirm session availability. Native command output keeps its original language.
 
-### Optional maintenance helper
+## Why use the update manager?
 
-If you already use a trusted `codex-update` executable on PATH, Codexp offers its check, status, restart, confirm and update operations. This separate helper is not distributed here. Without it, the Update tab offers `codex update --help`. The shell command `codexp update` only requests a check.
+The executable your shell finds, the daemon installed on disk and the server handling your chats can be on different versions. A second system copy may also appear on PATH. Start with a local check. A separate system version can stay behind even when your personal installation is current.
 
-For maintenance, use a separate terminal and finish active work first. A restart can disconnect clients. The TUI asks before handing the terminal to the helper, which retains its own prompts. Codexp does not install system packages.
+| Command | Use it to |
+| --- | --- |
+| `xp update check` | See the active launcher, versions, Remote Control connection and startup state. |
+| `xp update plan` | Ask npm for the latest stable target and preview the next step. No install or restart. |
+| `xp update` or `xp update X.Y.Z` | Prepare a release and confirm the switch from a separate terminal. |
+| `xp update restart` | Restart a recognized running server after confirmation. |
+| `xp update boot` | Inspect the user service and linger. No changes to startup settings. |
+| `xp update status [ID] [--watch]` | Read a receipt or follow one request after reconnecting. |
+| `xp update confirm [ID]` | Return to the prompt for a pending managed request. |
+
+**Change from 0.2.0** — use `xp update check` in monitoring scripts. Bare `xp update` now starts a guided update. Use `--json` for check, plan, boot or one status. The Arch build and portable bundle include `codex-update` as another entry point to this binary. Its `check` retains JSON output for installed profiles. Cargo installs only `codexp`. If available, add `alias codex-update='codexp update'` for interactive use with explicit `check --json`, or use a symlink for legacy scripts.
+
+### Scope and recovery
+
+* Linux x86_64, standard HOME and CODEX_HOME, GNU coreutils and /usr/bin/npm. Only the current user's recognized npm launcher in ~/.local/bin is managed. A system CLI in /usr/bin with a personal profile can be used to create a newer personal copy with consent. Other layouts are inspection only. Codexp never upgrades the system package or changes boot or Remote Control settings.
+* A managed update requires a running, aligned PID-based daemon, its native auto-updater disabled and a working systemd user manager. A transient service prepares the package even when the terminal disconnects. Finish work and answer `no` to the open-chats question within ten minutes of preparation. A direct local server instead uses a foreground flow and separate restart confirmation. Save work before disconnecting clients.
+* The manager checks stable versions, registry metadata, npm lock integrity, executable versions and process identity. It rejects downgrades. Review `xp update check` after reconnecting. Remote Control is a connection state. Boot detection covers systemd user units with codex in their name that start the personal daemon. Unknown means unverified.
+* Receipts normally live under ~/.local/state/codex-update. Existing staged launchers retain their private store. **Keep the active stage directory**. A failed switch may leave components at different versions. Check the receipt and commands.log before retrying. There is no automatic rollback.
+* Before installing the Arch package, check existing ownership of /usr/bin/codex-update and any boot units. Do not overwrite an existing helper or remove its service files as a shortcut. Use the portable build while planning the migration.
 
 ## Languages and contributions
 

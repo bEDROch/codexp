@@ -1,6 +1,6 @@
-.TH CODEXP 1 "2026-12-11" "Codex Experience 0.2.0"
+.TH CODEXP 1 "2026-12-11" "Codex Experience 0.3.0"
 .SH NAME
-codexp, xp \- consulta le ricette e gestisci Codex CLI dal terminale
+codexp, xp, codex-update \- consulta le ricette e gestisci Codex CLI dal terminale
 .SH SYNOPSIS
 .B codexp
 .RI [ comando ]
@@ -29,9 +29,10 @@ Verifica la disponibilità effettiva nella chat con /mcp e /skills.
 .B doctor [rete]
 Avvia la diagnosi sintetica o le prove di rete. Può contattare il provider.
 .TP
-.B update [check|status]
-Consulta lo stato corrente oppure la ricevuta della coda gestita.
-Per avviare un aggiornamento interattivo apri la sezione 5.
+.B update [X.Y.Z | check | plan | boot | restart | status [ID] [--watch] | confirm [ID]]
+Gestore integrato. Usa check per lo stato locale, plan per consultare npm e boot
+per il servizio utente. Senza argomenti avvia la procedura guidata.
+codex-update entra direttamente nel gestore. Chiudi le chat prima di confermare.
 .TP
 .B fonti
 Riferimenti del ricettario.
@@ -54,5 +55,4 @@ Ricettario incorporato, esportabile con xp --json.
 .SH ENVIRONMENT
 CODEXP_BOOK seleziona un altro ricettario JSON.
 .SH SEE ALSO
-.BR codex-update (1),
 .BR ssh (1)

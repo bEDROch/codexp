@@ -3,17 +3,9 @@ use crate::i18n::t;
 use serde_json::Value;
 use std::{
     env, fs,
-    path::{Path, PathBuf},
+    path::PathBuf,
     process::{Command, Stdio},
 };
-pub fn updater_available() -> bool {
-    use std::os::unix::fs::PermissionsExt;
-    env::split_paths(&env::var_os("PATH").unwrap_or_default()).any(|dir| {
-        dir.join("codex-update")
-            .metadata()
-            .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-    })
-}
 pub type Report = Result<String, String>;
 fn read(program: &str, args: &[&str]) -> Report {
     let out = Command::new("/usr/bin/timeout")
@@ -36,7 +28,7 @@ fn read(program: &str, args: &[&str]) -> Report {
         _ => t("failed"),
     };
     let mut info = format!("{} {} · {cause} ({code})", program, args.join(" "));
-    if program == "codex-update" || args.first() == Some(&"doctor") {
+    if args.first() == Some(&"doctor") {
         info.push_str(&format!(
             "\n{text}\n{}",
             clean(&String::from_utf8_lossy(&out.stderr))
@@ -50,50 +42,6 @@ fn json(program: &str, args: &[&str]) -> Result<Value, String> {
 }
 pub fn user() -> String {
     read("id", &["-un"]).unwrap_or_else(|_| t("account").into())
-}
-pub fn status() -> Report {
-    let version = read("codex", &["--version"])?;
-    let mut rows = vec![format!("CLI        {version}")];
-    if let Ok(p) = read("which", &["codex"]) {
-        rows.push(format!("{:10} {p}", t("path")));
-    }
-    match json("codex", &["app-server", "daemon", "version"]) {
-        Ok(v) => {
-            let field = |k: &str| v[k].as_str().unwrap_or("—");
-            rows.extend([
-                format!(
-                    "Server     {}   {}",
-                    field("appServerVersion"),
-                    field("status")
-                ),
-                format!(
-                    "Daemon     {}   {}",
-                    field("managedCodexVersion"),
-                    field("backend")
-                ),
-            ]);
-            if let Some(app) = v["appServerVersion"].as_str() {
-                if version.split_whitespace().last() != Some(app) {
-                    rows.push(t("version_mismatch").into())
-                } else if v["managedCodexVersion"].is_null() {
-                    rows.push(t("direct").into())
-                } else if field("managedCodexVersion") != app {
-                    rows.push(t("daemon_mismatch").into())
-                } else {
-                    rows.push(t("aligned").into())
-                }
-            }
-        }
-        Err(e) => rows.push(format!("{} · {e}", t("unverified"))),
-    }
-    if Path::new("/usr/bin/pacman").exists() {
-        for p in ["openai-codex", "codex-update"] {
-            if let Ok(v) = read("pacman", &["-Q", p]) {
-                rows.push(format!("Pacman     {v}"))
-            }
-        }
-    }
-    Ok(rows.join("\n"))
 }
 fn inventory(v: Value, plugin: bool) -> Report {
     let list = if plugin { &v["installed"] } else { &v };
@@ -170,6 +118,8 @@ pub enum Action {
     Features,
     Doctor,
     Network,
+    Boot,
+    Plan,
     Check,
     Status,
     Update,
@@ -190,10 +140,12 @@ pub const DOCTOR: &[(Action, &str, &str)] = &[
 ];
 pub const UPDATES: &[(Action, &str, &str)] = &[
     (Check, "Check_title", "Check_hint"),
-    (Status, "Status_title", "Status_hint"),
+    (Plan, "Plan_title", "Plan_hint"),
     (Update, "Update_title", "Update_hint"),
     (Restart, "Restart_title", "Restart_hint"),
     (Confirm, "Confirm_title", "Confirm_hint"),
+    (Status, "Status_title", "Status_hint"),
+    (Boot, "Boot_title", "Boot_hint"),
 ];
 pub const COMMANDS: &[&str] = &[
     "",
@@ -238,11 +190,13 @@ impl Action {
             Features => "codex features list",
             Doctor => "codex doctor --summary --no-color",
             Network => "codex doctor --network-only --no-color",
-            Check => "codex-update check",
-            Status => "codex-update status",
-            Update => "codex-update",
-            Restart => "codex-update restart",
-            Confirm => "codex-update confirm",
+            Check => "codexp update check",
+            Boot => "codexp update boot",
+            Plan => "codexp update plan",
+            Status => "codexp update status",
+            Update => "codexp update",
+            Restart => "codexp update restart",
+            Confirm => "codexp update confirm",
             Help(sub) => {
                 return if sub == "help" {
                     "codex help".into()
@@ -257,8 +211,10 @@ impl Action {
     }
     pub fn run(self) -> Report {
         match self {
-            Check | Status if !updater_available() => Err(t("optional").into()),
-            State => status(),
+            State | Check => crate::update::read("check"),
+            Boot => crate::update::read("boot"),
+            Plan => crate::update::read("plan"),
+            Status => crate::update::read("status"),
             Skills => skills(),
             Mcp => inventory(json("codex", &["mcp", "list", "--json"])?, false),
             Plugin => inventory(json("codex", &["plugin", "list", "--json"])?, true),
@@ -277,10 +233,12 @@ impl Action {
             Confirm => &["confirm"],
             _ => return Err(t("not_tty").into()),
         };
-        Command::new("codex-update")
+        Command::new(env::current_exe().map_err(|e| e.to_string())?)
+            .env("CODEXP_LANG", crate::i18n::lang())
+            .arg("update")
             .args(args)
             .status()
-            .map_err(|e| format!("codex-update · {e}"))
+            .map_err(|e| format!("codexp update · {e}"))
     }
 }
 #[cfg(test)]

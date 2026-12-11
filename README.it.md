@@ -1,4 +1,4 @@
-# Codexp · Codex Experience 0.2.0
+# Codexp · Codex Experience 0.3.0
 
 [English](README.md) · [Contributi](CONTRIBUTING.md) · [Traduzioni](TRANSLATING.md) · [MIT](LICENSE)
 
@@ -33,15 +33,34 @@ l'anteprima si sposta sotto la lista. Minimo 45×14, consigliato 75×29 o più.
 | 2 Ricette | /schema | Mostra codice e spiegazione senza eseguirli |
 | 3 Estensioni | Plugin installati | Legge nome e abilitazione, senza mostrare configurazioni MCP |
 | 4 Doctor | Diagnosi rapida | Esegue la sintesi o le prove di rete |
-| 5 Update | Controlla le versioni | Con il componente opzionale esegue codex-update check |
+| 5 Update | Controlla le versioni | Mostra copie, stato, anteprima npm, avvio e ricevute |
 | 6 Comandi | exec | Legge codex exec --help della versione attiva |
 
-Se codex-update non è installato, la scheda Update mostra la guida nativa. Il comando opzionale è esterno al progetto e deve essere affidabile. Per aggiornamento, riavvio o ripresa di una conferma viene chiesto di
-premere s. La TUI restituisce poi il terminale a codex-update, mantenendo le
-sue conferme. Usa una shell SSH indipendente dalla chat e salva prima i lavori.
-Nessuna modifica al boot, a Remote Control o ai pacchetti di sistema.
-Gli errori di lettura restano visibili. Una lettura può durare fino a 45 s
-per comando. Il pannello Comandi usa l'indice 0.177.1 e recupera l'help dal vivo.
+## Gestore aggiornamenti integrato
+
+La CLI selezionata dal PATH, il daemon installato e il server che risponde alle chat possono essere a versioni diverse. Una copia di sistema più vecchia può restare installata anche quando il tuo profilo è aggiornato. Remote Control indica lo stato della connessione.
+
+| Comando | Effetto |
+| --- | --- |
+| `xp update check` | Mostra versioni, percorsi, connessione e avvio senza consultare npm. |
+| `xp update plan` | Cerca la stabile su npm e suggerisce il prossimo passo senza installare. |
+| `xp update` oppure `xp update X.Y.Z` | Prepara la versione e chiede conferma prima di attivarla. |
+| `xp update restart` | Propone il riavvio del server riconosciuto. |
+| `xp update boot` | Spiega il servizio utente e linger. Mantiene invariate le impostazioni. |
+| `xp update status [ID] [--watch]` | Mostra la ricevuta o segue il lavoro anche dopo una riconnessione. |
+| `xp update confirm [ID]` | Riprende la conferma di una richiesta gestita. |
+
+**Cambiamento dalla 0.2.0** — negli script di monitoraggio usa `xp update check`. Ora `xp update` avvia la procedura guidata. Per check, plan, boot e status singolo puoi usare `--json`. La versione portatile e il pacchetto Arch includono il collegamento `codex-update`. Per compatibilità `codex-update check` mantiene l’output JSON con un profilo installato. Cargo installa solo `codexp`.
+
+### Ambito e recupero
+
+* Linux x86_64 con HOME e CODEX_HOME standard, GNU coreutils e /usr/bin/npm. La manutenzione riguarda il launcher npm riconosciuto in ~/.local/bin. Se usi /usr/bin/codex con un profilo esistente, Codexp può proporti una copia personale più recente. Gli altri percorsi restano in sola lettura. Pacman, boot e Remote Control rimangono invariati.
+* Il daemon gestito deve essere attivo, con versione installata ed eseguita coincidenti, backend PID, autoUpdateEnabled=false e systemd utente disponibile. Il lavoro prosegue anche se chiudi SSH. Usa un terminale separato, concludi le chat e rispondi `no` alla domanda sui lavori aperti entro dieci minuti dalla preparazione. Con un server diretto resta nel terminale e conferma il riavvio separatamente.
+* Sono verificati versione stabile, origine npm, integrità nel lock, eseguibili e identità del processo. I downgrade sono bloccati. Dopo la riconnessione esegui `xp update check`. Il controllo di avvio riconosce le unità utente systemd con codex nel nome che avviano il daemon personale.
+* Le ricevute sono in ~/.local/state/codex-update oppure nell’archivio privato già usato dal launcher. **Conserva la cartella stage attiva**. In caso di errore controlla receipt.json e commands.log prima di riprovare. Le versioni potrebbero essere diverse e non viene tentato il ripristino automatico.
+* Prima di installare il pacchetto Arch controlla chi possiede /usr/bin/codex-update e le unità di avvio. Se esiste già un pacchetto dedicato, usa la versione portatile fino alla migrazione del servizio.
+
+## Estensioni
 
 Le Skill locali sono file SKILL.md individuati nelle directory personali
 .agents/skills e CODEX_HOME/skills (default ~/.codex/skills), nel percorso

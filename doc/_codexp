@@ -1,12 +1,20 @@
-#compdef codexp xp
+#compdef codexp xp codex-update
 local -a choices
+if [[ ${words[1]:t} == codex-update ]]; then
+  choices=(check plan boot status confirm restart --help)
+  (( CURRENT > 2 )) && choices=(--json)
+  [[ $words[2] == status ]] && choices+=(--watch)
+else
 case $CURRENT in
   2) choices=(list search recipe example status doctor update plugin mcp skill sources --lang --md --json --help --version) ;;
   3) case $words[2] in
        doctor) choices=(network) ;;
-       update) choices=(check status) ;;
+       update) choices=(check plan boot status confirm restart) ;;
        recipe|example|ricetta|esempio) choices=(${(f)"$(command codexp list | awk '{print $1}')"});;
        *) choices=(--md --json) ;;
      esac ;;
+  4|5) [[ $words[2] == update ]] && choices=(--json)
+       [[ $words[3] == status ]] && choices+=(--watch) ;;
 esac
+fi
 _describe 'Codex Experience' choices

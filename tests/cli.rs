@@ -62,3 +62,36 @@ fn translated_catalogs_match() {
         assert_ne!(a["title"], b["title"]);
     }
 }
+
+#[test]
+fn compatibility_entry_point() {
+    use std::os::unix::fs::symlink;
+    let dir = std::env::temp_dir().join(format!("xp-alias-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let link = dir.join("codex-update");
+    symlink(env!("CARGO_BIN_EXE_codexp"), &link).unwrap();
+    let o = Command::new(&link)
+        .args(["--lang", "en", "--help"])
+        .output()
+        .unwrap();
+    assert!(o.status.success());
+    assert_eq!(
+        String::from_utf8(o.stdout).unwrap(),
+        run("en", &["update", "--help"])
+    );
+    for args in [
+        &["1.0.0-rc1"][..],
+        &["status", "../abc"],
+        &["restart", "--watch"],
+        &["--json"],
+        &["confirm", "--json"],
+    ] {
+        let out = Command::new(&link)
+            .args(args)
+            .env("PATH", &dir)
+            .output()
+            .unwrap();
+        assert!(!out.status.success());
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}

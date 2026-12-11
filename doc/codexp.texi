@@ -26,6 +26,8 @@ Use @command{xp status}, @command{xp plugin}, @command{xp mcp} and
 Doctor and marketplace queries can contact external services.
 @node Maintenance
 @chapter Maintenance
-Tab 5 displays update help or integrates with an optional codex-update
-executable. Save active work and use a separate terminal before restarting.
+Use @command{xp update check} locally and @command{xp update plan} to query npm.
+@command{xp update boot} inspects user services. @command{xp update} starts guided
+maintenance. Finish chats before confirming. Use @command{xp update status}
+after reconnecting.
 @bye

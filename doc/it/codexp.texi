@@ -29,8 +29,8 @@ La sezione 6 richiama l'help del Codex attivo. La sezione 4 esegue Doctor
 e può contattare la rete. I risultati restano nel terminale.
 @node Manutenzione
 @chapter Manutenzione
-Consulta @command{xp stato} e @command{xp update check}. La sezione 5
-consente il passaggio al comando interattivo codex-update. Usa una shell SSH
-indipendente e concludi le chat prima di riavviare. La ricevuta della coda
-si legge con @command{xp update status}. Il server diretto non usa tale coda.
+Usa @command{xp update check} per lo stato locale e @command{xp update plan}
+per consultare npm. @command{xp update boot} legge le impostazioni di avvio.
+@command{xp update} avvia la manutenzione guidata. Chiudi le chat prima della conferma.
+Consulta @command{xp update status} dopo la riconnessione.
 @bye

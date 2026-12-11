@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 · Built-in Update Manager
+
+- Integrate Codex maintenance in Rust. Share one engine across tab 5, codexp update, xp update and the codex-update symlink.
+- Compare the active launcher, separate system package, daemon and running server. Preview npm and inspect Remote Control and boot status.
+- Preserve personal staging, confirmation, managed background jobs and receipt compatibility. Record deferred direct restarts.
+- **Behavior change** — use `xp update check` for local inspection. Bare `xp update` starts guided maintenance.
+
 ## 0.2.0 · Open Source Foundation
 
 First public preview. Includes the Rust terminal companion, 34 English and Italian recipes, automatic locale selection, an SSH launcher, optional maintenance integration, packaging and contributor checks.
